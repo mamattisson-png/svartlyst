@@ -138,11 +138,12 @@ html{scroll-snap-type:y mandatory}#hero{overflow:hidden}
 .falt .mer p{overflow:hidden;min-height:0;margin:0 auto;max-width:400px;font-size:13px;line-height:1.45;color:var(--soft);text-align:center}.falt .mer p::before{content:"";display:block;height:10px}.falt .mer a{color:var(--ink)}
 .val{align-items:flex-start}#slut .falt .tack,.falt .tack{display:none;padding:0;margin:0;align-items:center;justify-content:center;height:50px;max-width:none;font-size:20px;font-weight:700;color:var(--ink);outline:0}.an.tackat .rad{display:none}#slut .an.tackat .tack,.an.tackat .tack{display:flex;animation:in .6s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}
 #slut .an{margin-top:clamp(18px,5vh,48px);max-width:calc(100vw - 76px)}@media(max-width:480px){.falt .mer p{font-size:12.5px}}#slut .an .anmal{margin-top:0}
-@media(max-height:520px){#slut .an{margin-top:10px}#slut:has(.ute) .ikoner{display:none}}
+@media(max-height:520px){#slut .an{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){.falt,.falt .mer,.an .anmal{transition:none}.an.tackat .tack{animation:none}}
-.ikoner{display:flex;gap:14px;margin-top:clamp(12px,3vh,26px)}.ikoner a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1.5px solid #59636a;color:var(--ink);transition:background .2s,color .2s,border-color .2s}.ikoner svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#slut{position:relative}.ikoner{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:4px}.ikoner a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;color:#aab4ba;transition:background .2s,color .2s,border-color .2s}.ikoner svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){#slut>p:last-child{margin-bottom:40px}}
 @media(hover:hover){.ikoner a:hover{background:var(--ink);border-color:var(--ink);color:#0a0b0c}}
-@media(max-height:520px){#slut .slogan{font-size:20vh}#slut>.anmal{margin-top:10px}.ikoner{margin-top:8px}.ikoner a{width:44px;height:44px}}
+@media(max-height:520px){#slut .slogan{font-size:20vh}#slut>.anmal{margin-top:10px}}
 #morker{position:fixed;inset:0;z-index:5;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .6s ease-out}
 #morker.pa{opacity:1;transition:opacity .38s ease-in}
 #sidor{position:fixed;z-index:6;right:4px;top:50%;transform:translateY(-50%);display:grid}

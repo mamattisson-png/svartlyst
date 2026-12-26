@@ -132,9 +132,10 @@ html{scroll-snap-type:y mandatory}#hero{overflow:hidden}
 #lista-ruta[open]{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(14px)}}
 #lista-ruta[open]{display:flex;flex-direction:column}#lista-ruta iframe{display:block;width:100%;flex:1;min-height:0;border:0}
 #lista-ruta p{flex:none;margin:auto 0 0;max-width:none;padding:12px 20px 14px;font-size:13px;line-height:1.45;color:var(--soft);border-top:1px solid #23282c}#lista-ruta p a{color:var(--ink)}
-.ikoner{display:flex;gap:14px;margin-top:clamp(12px,3vh,26px)}.ikoner a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1.5px solid #59636a;color:var(--ink);transition:background .2s,color .2s,border-color .2s}.ikoner svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#slut{position:relative}.ikoner{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:4px}.ikoner a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;color:#aab4ba;transition:background .2s,color .2s,border-color .2s}.ikoner svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){#slut>p:last-child{margin-bottom:40px}}
 @media(hover:hover){.ikoner a:hover{background:var(--ink);border-color:var(--ink);color:#0a0b0c}}
-@media(max-height:520px){#slut .slogan{font-size:20vh}#slut .anmal{margin-top:10px}.ikoner{margin-top:8px}.ikoner a{width:44px;height:44px}}
+@media(max-height:520px){#slut .slogan{font-size:20vh}#slut .anmal{margin-top:10px}}
 #stang{position:absolute;z-index:1;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:#0a0b0c;border:1px solid #7b858c;display:grid;place-items:center}
 #stang svg{width:18px;height:18px;fill:none;stroke:#eef2f4;stroke-width:2.2;stroke-linecap:round}
 #morker{position:fixed;inset:0;z-index:5;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .6s ease-out}
