@@ -8,6 +8,7 @@
 <meta property="og:title" content="Svartlyst">
 <meta property="og:description" content="Reflexen du faktiskt har på dig.">
 <meta property="og:url" content="https://svartlyst.se/">
+<meta property="og:image" content="https://svartlyst.se/armband-blixt.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0a0b0c;--ink:#eef2f4;--soft:#a9b0b5;--hole:#121416;--x:34%;--y:36%}
@@ -24,7 +25,7 @@ svg{display:block;width:100%;height:auto}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
-<symbol id="kott" viewBox="-64 -54 128 106" overflow="visible"><path fill="var(--lit)" d="M-46-6L-60-22-46-24-50-40-34-34-28-50-14-38 0-50 14-38 28-50 34-34 50-40 46-24 60-22 46-6 56 10 46 20 44 50-44 50-46 20-56 10Z"/><g fill="none" stroke="var(--hole)" stroke-width="3" stroke-linecap="round"><path d="M-30-6Q0-30 30-6Q36 36 0 38Q-36 36-30-6"/><path d="M-8 27Q0 33 8 27"/></g><g fill="var(--hole)"><circle cx="-13" cy="4" r="5"/><circle cx="13" cy="4" r="5"/><circle cy="17" r="6"/></g></symbol>
+<symbol id="kott" viewBox="-64 -54 128 106" overflow="visible"><path fill="var(--lit)" d="M-44 50L-44.6 48.1L-40.8 33.3L-55.8 30.2L-47.0 17.6L-60.0 9.4L-47.4 0.7L-56.8 -11.5L-42.0 -15.3L-46.5 -29.9L-31.2 -28.4L-30.4 -43.7L-16.7 -37.0L-10.6 -51.1L0.0 -40.0L10.6 -51.1L16.7 -37.0L30.4 -43.7L31.2 -28.4L46.5 -29.9L42.0 -15.3L56.8 -11.5L47.4 0.7L60.0 9.4L47.0 17.6L55.8 30.2L40.8 33.3L44.6 48.1L44 50Z"/><path fill="var(--hole)" d="M-34 50L-34.2 38.8L-30.6 27.0L-42.7 25.0L-35.3 15.2L-46.0 9.1L-35.6 2.5L-43.5 -6.9L-31.5 -9.5L-35.6 -21.1L-23.4 -19.3L-23.3 -31.7L-12.5 -25.8L-8.1 -37.3L0.0 -28.0L8.1 -37.3L12.5 -25.8L23.3 -31.7L23.4 -19.3L35.6 -21.1L31.5 -9.5L43.5 -6.9L35.6 2.5L46.0 9.1L35.3 15.2L42.7 25.0L30.6 27.0L34.2 38.8L34 50Z"/><g fill="var(--lit)"><circle cx="-22" cy="-14" r="8"/><circle cx="22" cy="-14" r="8"/><path d="M-30 50Q-36 -18 0 -18Q36 -18 30 50Z"/></g><g fill="var(--hole)"><circle cx="-14" cy="6" r="4"/><circle cx="14" cy="6" r="4"/><ellipse cy="12" rx="6" ry="5"/></g><g fill="none" stroke="var(--hole)" stroke-width="2.5" stroke-linecap="round"><path d="M-6 21Q0 26 6 21M-27 46Q-25 34-15 35Q-7 37-8 50M27 46Q25 34 15 35Q7 37 8 50"/></g></symbol>
 </defs></svg>
 <style>
 #hero{min-height:100%;display:flex;flex-direction:column}
@@ -48,34 +49,21 @@ h1 .all{-webkit-mask-image:none;mask-image:none;opacity:0;transition:opacity 1.8
 .in{max-width:1240px;margin:auto;padding:clamp(48px,7vw,96px) max(5vw,20px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px clamp(32px,6vw,88px);align-items:center}
 .in.byt .bild{order:2}
 .bild{max-width:520px;width:100%;margin:auto}
+.foto div{position:relative;cursor:pointer;border-radius:6px;overflow:hidden}
+.foto img{display:block;width:100%;height:auto}
+.foto .natt{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.on .foto .natt{opacity:1;transition:opacity .06s}
+figcaption{margin-top:8px;font-size:15px}
 .scen text{font-family:"Familjen Grotesk",system-ui,sans-serif;font-weight:700}
 @media(max-width:700px){.in{grid-template-columns:minmax(0,1fr)}.in.byt .bild{order:0}.bild{max-width:400px}}
 </style>
 <section class="scen" id="armband"><div class="in">
-<div class="bild"><svg viewBox="0 0 480 540" role="img" aria-label="Svart armband utanpå en jackärm. I blixt syns en igelkott, tassar och texten Bromsa!">
-<path fill="var(--tyg2)" d="M142 415H338Q352 486 334 540H150Q128 486 142 432Z"/>
-<path fill="var(--tyg)" d="M104 0H376Q384 200 364 424Q240 456 116 424Q96 200 104 0Z"/>
-<path fill="var(--tyg2)" d="M306 0H376Q384 200 364 424Q340 432 312 436Q330 200 306 0Z"/>
-<path fill="none" stroke="var(--tyg2)" stroke-width="3" d="M114 398Q240 430 366 398"/>
-<path fill="#121416" d="M97 196Q240 232 383 196L380 306Q240 342 100 306Z"/>
-<g fill="none" stroke="var(--kant)" stroke-width="2" stroke-dasharray="7 5"><path d="M98 206Q240 242 382 206"/><path d="M101 296Q240 332 379 296"/></g>
-<use href="#kott" x="116" y="228" width="88" height="73"/>
-<path id="bage" fill="none" d="M212 285Q290 286 372 268"/>
-<text font-size="38" fill="var(--lit)"><textPath href="#bage">Bromsa!</textPath></text>
-</svg></div>
+<figure class="bild foto"><div><img src="armband-dag.jpg" width="790" height="992" alt="Armbandet i dagsljus: ett helt svart band utanpå en rockärm."><img class="natt" src="armband-blixt.jpg" width="790" height="992" alt="Armbandet i blixt: en igelkott, tassavtryck och texten Bromsa! lyser."></div><figcaption>Konceptbild</figcaption></figure>
 <div><h2>Armbandet</h2><p>Ett svart textilband utanpå jackärmen. På dagen är det bara snyggt. När ljuset träffar tänds djuret och säger ifrån.</p><p>Vänd det ut och in på mörka vägar: insidan är tänkt i stark silverreflex.</p><button type="button" class="b">Blixt</button></div>
 </div></section>
 
 <section class="scen" id="hange"><div class="in byt">
-<div class="bild"><svg viewBox="0 0 480 540" role="img" aria-label="Svart igelkott som hänger i en kort ögla från en jackficka. I blixt syns ansiktet och texten Bromsa, jag är söt.">
-<path fill="var(--tyg)" d="M40 0H440L456 540H24Z"/>
-<path fill="var(--tyg2)" d="M96 118L392 88L410 540H86Z"/>
-<path fill="none" stroke="var(--kant)" stroke-width="3" d="M96 118L392 88"/><path fill="none" stroke="var(--kant)" stroke-width="2" stroke-dasharray="7 5" d="M98 134L392 104"/>
-<path fill="none" stroke="#121416" stroke-width="9" d="M240 128V196"/>
-<rect x="214" y="90" width="52" height="46" rx="7" fill="#121416" transform="rotate(-6 240 112)"/>
-<g transform="rotate(4 240 180)"><use href="#kott" x="126" y="182" width="228" height="189"/>
-<rect x="112" y="362" width="256" height="62" rx="16" fill="var(--lit)"/><text x="240" y="403" font-size="25" text-anchor="middle" fill="var(--hole)">Bromsa, jag är söt</text></g>
-</svg></div>
+<figure class="bild foto"><div><img src="hange-dag.jpg" width="790" height="992" alt="Fickhänget i dagsljus: en svart igelkottsform som hänger från en jackficka."><img class="natt" src="hange-blixt.jpg" width="790" height="992" alt="Fickhänget i blixt: igelkotten och texten Bromsa, jag är söt lyser."></div><figcaption>Konceptbild</figcaption></figure>
 <div><h2>Fickhänget</h2><p>Fästs med en magnetklämma över fickans kant, så det behövs ingen väska och blir inga hål i jackan.</p><p>Den korta öglan låter figuren vrida sig när du går. Då blinkar den till i billjuset.</p><button type="button" class="b">Blixt</button></div>
 </div></section>
 
@@ -99,7 +87,7 @@ h1 .all{-webkit-mask-image:none;mask-image:none;opacity:0;transition:opacity 1.8
 </style>
 </main>
 <footer id="slut">
-<div><h2>Något lyser snart.</h2><p id="not">Svartlyst är på prototypstadiet. Bilderna är tecknade och visar idén. Produkterna är inte provade eller CE-märkta än, och utseende och material kan ändras.</p></div>
+<div><h2>Något lyser snart.</h2><p id="not">Svartlyst är på prototypstadiet. Bilderna är datorgjorda och visar idén, inte en färdig produkt eller hur starkt den lyser. Produkterna är inte provade eller CE-märkta än, och utseende och material kan ändras.</p></div>
 </footer>
 <script>
 {
