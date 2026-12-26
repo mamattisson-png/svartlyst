@@ -114,6 +114,8 @@ h1 .all{-webkit-mask-image:none;mask-image:none;opacity:0;transition:opacity 1.8
 html:not(.provat) .duk.fram:not(.on) .b{animation:puls 2.2s ease-out .9s infinite}
 html:not(.valt) .duk.fram .namn button:not(.nu)::before{animation:puls 2.2s ease-out 1.5s infinite}
 @keyframes puls{0%{box-shadow:0 0 0 0 #eef2f499}60%,100%{box-shadow:0 0 0 14px #eef2f400}}
+#zebra .bild img{object-position:50% 4%}
+@media(min-width:761px){#zebra .bilder{right:auto;width:min(62%,92vh)}#zebra .bilder::after{background:linear-gradient(transparent 84%,var(--bg))}}
 </style>
 <section class="film" id="band" aria-labelledby="h-band"><div class="duk">
 <div class="bilder"><div class="bild nu" style="--p:62%"><img src="band-dag.jpg" width="790" height="992" alt="Svart band runt överarmen, utanpå en grå hoodie, i dagsljus."><img class="natt" src="band-rander.jpg" width="790" height="992" alt="I blixt lyser fyra ränder som svänger runt armen."></div><div class="bild" style="--p:62%"><img src="band-dag.jpg" width="790" height="992" alt="Svart band runt överarmen, utanpå en grå hoodie, i dagsljus." loading="lazy"><img class="natt" src="band-laddar.jpg" width="1580" height="1984" alt="I blixt lyser en laddningsmätare där åtta staplar är fyllda." loading="lazy"></div><div class="bild" style="--p:62%"><img src="band-dag.jpg" width="790" height="992" alt="Svart band runt överarmen, utanpå en grå hoodie, i dagsljus." loading="lazy"><img class="natt" src="band-smiley.jpg" width="1580" height="1984" alt="I blixt lyser en sprejad smiley med X-ögon där färgen rinner." loading="lazy"></div></div>
@@ -123,13 +125,19 @@ html:not(.valt) .duk.fram .namn button:not(.nu)::before{animation:puls 2.2s ease
 <p class="fakta">Helt svart på dagen. Sitter runt överarmen, utanpå tröjan eller jackan.</p><button class="b" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6.2z"/></svg><span>Blixt</span></button></div></div>
 <span class="koncept">Konceptbild</span>
 </div></section>
-<section class="film spegel" id="armband" aria-labelledby="h-armband"><div class="duk">
+<section class="film spegel" id="zebra" data-tand aria-labelledby="h-zebra"><div class="duk">
+<div class="bilder"><div class="bild nu" style="--p:50%"><img src="zebra-dag.jpg" width="1355" height="1807" alt="Kvinna i ljus vinterjacka och blå halsduk vid en stadsgata, med ett svart band runt överarmen." loading="lazy"><img class="natt" src="zebra-blixt.jpg" width="1355" height="1807" alt="När ljuset träffar lyser breda zebraränder på bandet." loading="lazy"></div></div>
+<div class="text"><div><h2 class="stor" id="h-zebra">Zebra</h2><div class="rader"><p class="nu">Som ett övergångsställe, fast på armen.</p></div>
+<p class="fakta">Ett band med breda zebraränder runt armen. Helt svart tills ljuset träffar.</p><button class="b" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6.2z"/></svg><span>Blixt</span></button></div></div>
+<span class="koncept">Konceptbild</span>
+</div></section>
+<section class="film" id="armband" aria-labelledby="h-armband"><div class="duk">
 <div class="bilder"><div class="bild nu" style="--p:42%"><img src="hemma-dag.jpg" width="790" height="992" alt="Svart armband med silverspänne utanpå en ljus kappärm i dagsljus." loading="lazy"><img class="natt" src="hemma-blixt.jpg" width="790" height="992" alt="I blixt lyser hela armbandet vitt." loading="lazy"></div></div>
 <div class="text"><div><h2 class="stor" id="h-armband">Armbandet</h2><div class="rader"><p class="nu">Svart på dagen. Helvitt i ljuset.</p></div>
 <p class="fakta">Rent, utan text, med silverspänne. Bärs utanpå ärmen.</p><button class="b" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6.2z"/></svg><span>Blixt</span></button></div></div>
 <span class="koncept">Konceptbild</span>
 </div></section>
-<section class="film" id="hange" aria-labelledby="h-hange"><div class="duk">
+<section class="film spegel" id="hange" aria-labelledby="h-hange"><div class="duk">
 <div class="bilder"><div class="bild nu" style="--p:62%"><img src="hange-dag.jpg" width="790" height="992" alt="Svart igelkottsform som hänger från en jackficka i dagsljus." loading="lazy"><img class="natt" src="hange-blixt.jpg" width="790" height="992" alt="I blixt lyser igelkotten och texten Bromsa, jag är söt." loading="lazy"></div></div>
 <div class="text"><div><h2 class="stor" id="h-hange">Fickhänget</h2><div class="rader"><p class="nu">En figur som blinkar till i billjuset när du går.</p></div>
 <p class="fakta">Fästs med en magnetklämma över fickans kant. Finns i sex olika, och du vet inte vilken du får.</p><button class="b" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6.2z"/></svg><span>Blixt</span></button></div></div>
@@ -201,6 +209,7 @@ K.addEventListener('click',()=>{if(gar)return;gar=true;U.textContent='';L.forEac
 const z=crypto.getRandomValues(new Uint32Array(1))[0]%120,v=z<5?5:(z-5)/23|0,N=lugn?0:18;let i=0,f=-1;P.classList.toggle('skaka',!lugn);if(innerWidth<=760)$('lista').scrollIntoView({block:'center',behavior:lugn?'auto':'smooth'});
 const steg=()=>{L.forEach(x=>x.classList.remove('on'));if(i<N){let q;do q=Math.random()*6|0;while(q===f);f=q;L[q].classList.add('on');i++;setTimeout(steg,55+i*i*.95)}
 else{const x=L[v];x.classList.add('on','vald');if(v===5){x.classList.add('gul');U.className='guld'}P.classList.remove('skaka');U.textContent=v===5?'Guld! Du fick den ovanliga, 1 av 24.':x.dataset.n?`Du fick ${x.dataset.n}.`:'Du fick en hemlig. Vem det är vet bara påsen.';K.textContent='Testa igen';gar=false}};steg()})}
+filmer.forEach(o=>'tand' in o.f.dataset&&satt(o,0,true));sist=0;
 addEventListener('scroll',rulla,{passive:true});addEventListener('resize',rulla);rulla();
 }
 </script>
