@@ -30,7 +30,12 @@ body.pang{transition:background-color .08s,color .08s}
 <symbol id="kott" viewBox="-64 -54 128 106" overflow="visible"><path fill="var(--lit)" d="M-44 50L-44.6 48.1L-40.8 33.3L-55.8 30.2L-47.0 17.6L-60.0 9.4L-47.4 0.7L-56.8 -11.5L-42.0 -15.3L-46.5 -29.9L-31.2 -28.4L-30.4 -43.7L-16.7 -37.0L-10.6 -51.1L0.0 -40.0L10.6 -51.1L16.7 -37.0L30.4 -43.7L31.2 -28.4L46.5 -29.9L42.0 -15.3L56.8 -11.5L47.4 0.7L60.0 9.4L47.0 17.6L55.8 30.2L40.8 33.3L44.6 48.1L44 50Z"/><path fill="var(--hole)" d="M-34 50L-34.2 38.8L-30.6 27.0L-42.7 25.0L-35.3 15.2L-46.0 9.1L-35.6 2.5L-43.5 -6.9L-31.5 -9.5L-35.6 -21.1L-23.4 -19.3L-23.3 -31.7L-12.5 -25.8L-8.1 -37.3L0.0 -28.0L8.1 -37.3L12.5 -25.8L23.3 -31.7L23.4 -19.3L35.6 -21.1L31.5 -9.5L43.5 -6.9L35.6 2.5L46.0 9.1L35.3 15.2L42.7 25.0L30.6 27.0L34.2 38.8L34 50Z"/><g fill="var(--lit)"><circle cx="-22" cy="-14" r="8"/><circle cx="22" cy="-14" r="8"/><path d="M-30 50Q-36 -18 0 -18Q36 -18 30 50Z"/></g><g fill="var(--hole)"><circle cx="-14" cy="6" r="4"/><circle cx="14" cy="6" r="4"/><ellipse cy="12" rx="6" ry="5"/></g><g fill="none" stroke="var(--hole)" stroke-width="2.5" stroke-linecap="round"><path d="M-6 21Q0 26 6 21M-27 46Q-25 34-15 35Q-7 37-8 50M27 46Q25 34 15 35Q7 37 8 50"/></g></symbol>
 </defs></svg>
 <style>
-#hero{min-height:100%;display:flex;flex-direction:column}
+main{display:contents}
+.sida>*{transform-origin:50% 40%}
+.lager .sida{position:sticky;margin-bottom:30vh;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.lager .sida>*{will-change:opacity,transform;width:100%}
+.lager #slut{margin-bottom:0;min-height:80vh}
+#hero .inn{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 #stage{position:relative;flex:1;min-height:58vh;overflow:hidden;touch-action:pan-y;cursor:crosshair}
 #stage::before{content:"";transition:opacity 1s;position:absolute;inset:0;background:radial-gradient(circle min(46vw,380px) at var(--x) var(--y),#23272a,transparent)}
 .dag #stage::before,.dag h1 .lit:not(.all){opacity:0}
@@ -42,57 +47,71 @@ h1 .all{-webkit-mask-image:none;mask-image:none;opacity:0;transition:opacity 1.8
 #hero.pang h1 .all{opacity:1;transition:opacity .08s}
 #intro{width:100%;max-width:1240px;margin:auto;padding:24px max(5vw,20px) 40px}
 </style>
-<header id="hero">
+<div id="bok">
+<header id="hero" class="sida"><div class="inn">
 <div id="stage"><h1 aria-label="Svartlyst"><span aria-hidden="true"><b>Svart</b><b>lyst</b></span><span class="lit" aria-hidden="true"><b>Svart</b><b>lyst</b></span><span class="lit all" aria-hidden="true"><b>Svart</b><b>lyst</b></span></h1></div>
 <div id="intro"><h2>Reflexen du faktiskt har på dig.</h2><button id="flash" type="button">Ta kort med blixt</button></div>
-</header>
+</div></header>
 <main>
 <style>
 .scen{--lit:#121416}
 .scen.on{--lit:#f1f6f8}
-.in{max-width:1240px;margin:auto;padding:clamp(48px,7vw,96px) max(5vw,20px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px clamp(32px,6vw,88px);align-items:center}
+.in,.wrap{max-width:1240px;margin:0 auto;padding:clamp(28px,5vh,64px) max(5vw,20px)}
+.in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px clamp(32px,6vw,88px);align-items:center}
 .in.byt .bild{order:2}
-.bild{max-width:520px;width:100%;margin:auto}
+.bild{max-width:min(520px,60vh);width:100%;margin:auto}
 .foto div{position:relative;cursor:pointer;border-radius:22px;overflow:hidden}
 .foto img{display:block;width:100%;height:auto}
 .foto .natt{position:absolute;inset:0;opacity:0;transition:opacity .5s}
 .on .foto .natt{opacity:1;transition:opacity .06s}
 figcaption{margin:10px 0 0 6px;opacity:.8;font-size:15px}
 .scen text{font-family:"Familjen Grotesk",system-ui,sans-serif;font-weight:700}
-@media(max-width:700px){.in{grid-template-columns:minmax(0,1fr)}.in.byt .bild{order:0}.bild{max-width:400px}}
+@media(max-width:700px){.in{grid-template-columns:minmax(0,1fr)}.in.byt .bild{order:0}.bild{max-width:min(400px,37vh);margin:0}}
 </style>
-<section class="scen" id="armband"><div class="in">
+<section class="scen sida" id="armband"><div class="in">
 <figure class="bild foto"><div><img src="armband-dag.jpg" width="790" height="992" alt="Armbandet i dagsljus: ett helt svart band utanpå en rockärm."><img class="natt" src="armband-blixt.jpg" width="790" height="992" alt="Armbandet i blixt: en igelkott, tassavtryck och texten Bromsa! lyser."></div><figcaption>Konceptbild</figcaption></figure>
 <div><h2>Armbandet</h2><p>Ett svart textilband utanpå jackärmen. På dagen är det bara snyggt. När ljuset träffar tänds djuret och säger ifrån.</p><p>Vänd det ut och in på mörka vägar: insidan är tänkt i stark silverreflex.</p><button type="button" class="b">Blixt</button></div>
 </div></section>
 
-<section class="scen" id="hange"><div class="in byt">
+<style>
+.topp{display:flex;flex-wrap:wrap;gap:0 32px;align-items:end;justify-content:space-between}
+.topp .b{margin-bottom:16px}
+.rad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:12px;max-width:165vh}
+.rad figure{margin:0}
+@media(max-width:700px){.rad{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding:20px;scrollbar-width:none}.rad::-webkit-scrollbar{display:none}.rad figure{flex:0 0 min(76vw,44vh);scroll-snap-align:start}}
+</style>
+<section class="scen sida" id="status"><div class="wrap">
+<div class="topp"><div><h2>Status: synlig</h2><p>Tre band för dig som inte svarar direkt. Helt svarta tills någon lyser på dem.</p></div><button type="button" class="b">Blixt</button></div>
+<div class="rad" tabindex="0" role="group" aria-label="Tre armband"><figure class="foto"><div><img src="sedd-dag.jpg" width="790" height="992" alt="Svart band på en grå hoodie i dagsljus."><img class="natt" src="sedd-blixt.jpg" width="790" height="992" alt="I blixt lyser texten Sedd 23:47."></div><figcaption>Konceptbild</figcaption></figure><figure class="foto"><div><img src="batteri-dag.jpg" width="790" height="992" alt="Svart band på en grön bomberjacka i dagsljus."><img class="natt" src="batteri-blixt.jpg" width="790" height="992" alt="I blixt lyser texten 1 % batteri."></div><figcaption>Konceptbild</figcaption></figure><figure class="foto"><div><img src="ej-dag.jpg" width="790" height="992" alt="Svart band på en jeansjacka i dagsljus."><img class="natt" src="ej-blixt.jpg" width="790" height="992" alt="I blixt lyser texten Ej tillgänglig."></div><figcaption>Konceptbild</figcaption></figure></div>
+</div></section>
+
+<section class="scen sida" id="hange"><div class="in byt">
 <figure class="bild foto"><div><img src="hange-dag.jpg" width="790" height="992" alt="Fickhänget i dagsljus: en svart igelkottsform som hänger från en jackficka."><img class="natt" src="hange-blixt.jpg" width="790" height="992" alt="Fickhänget i blixt: igelkotten och texten Bromsa, jag är söt lyser."></div><figcaption>Konceptbild</figcaption></figure>
 <div><h2>Fickhänget</h2><p>Fästs med en magnetklämma över fickans kant, så det behövs ingen väska och blir inga hål i jackan.</p><p>Den korta öglan låter figuren vrida sig när du går. Då blinkar den till i billjuset.</p><button type="button" class="b">Blixt</button></div>
 </div></section>
 
 <style>
-#djur .wrap{max-width:1240px;margin:auto;padding:clamp(48px,7vw,96px) max(5vw,20px)}
-#djur ul{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}
+#djur ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px}
 #djur li{text-align:center;font-weight:500}
-#djur svg{max-width:240px;margin:0 auto 10px}
+#djur svg{max-width:min(240px,24vh);margin:0 auto 10px}
 #djur .sover path{stroke:transparent;stroke-width:2}
 #djur.on .sover path{fill:#121416;stroke:#4b545a}
 @media(max-width:600px){#djur ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="scen" id="djur"><div class="wrap">
+<section class="scen sida" id="djur"><div class="wrap">
 <h2>Fem till sover fortfarande</h2><p>Igelkotten är först ut. De andra visar sig när det är dags.</p><button type="button" class="b">Blixt</button>
 <ul id="lista"></ul>
 </div></section>
 
 <style>
-#slut{max-width:1240px;margin:auto;padding:clamp(48px,7vw,88px) max(5vw,20px);}
+#slut{max-width:1240px;margin:0 auto;padding:clamp(48px,7vw,88px) max(5vw,20px);}
 #not{font-size:15px;opacity:.85}
 </style>
 </main>
-<footer id="slut">
+<footer id="slut" class="sida">
 <div><h2>Något lyser snart.</h2><p id="not">Svartlyst är på prototypstadiet. Bilderna är datorgjorda och visar idén, inte en färdig produkt eller hur starkt den lyser. Produkterna är inte provade eller CE-märkta än, och utseende och material kan ändras.</p></div>
 </footer>
+</div>
 <script>
 {
 const $=i=>document.getElementById(i),L='var(--lit)';
@@ -107,10 +126,14 @@ const s=$('stage'),r=document.documentElement,h=$('hero');
 s.addEventListener('pointermove',p=>{const b=s.getBoundingClientRect();r.style.setProperty('--x',p.clientX-b.left+'px');r.style.setProperty('--y',p.clientY-b.top+'px')});
 $('flash').addEventListener('click',()=>{h.classList.add('pang');document.body.classList.remove('dag');setTimeout(()=>{h.classList.remove('pang');ljus()},900)});
 const B=document.body,scener=[...document.querySelectorAll('.scen')],slut=$('slut');
-const ljus=()=>{const H=innerHeight,m=H*.58,f=slut.getBoundingClientRect(),a=scener.find(x=>{const b=x.getBoundingClientRect();return b.top<=m&&b.bottom>m});
-const natt=h.getBoundingClientRect().bottom>m||f.top+f.height*.6<H||(a&&a.classList.contains('on'));B.classList.toggle('dag',!natt)};
-addEventListener('scroll',ljus,{passive:true});addEventListener('resize',ljus);ljus();
-scener.forEach(c=>{const b=c.querySelector('.b'),g=()=>{const on=c.classList.toggle('on');b.textContent=on?'Dagsljus':'Blixt';if(on){B.classList.add('pang');setTimeout(()=>B.classList.remove('pang'),250)}ljus()};b.addEventListener('click',g);c.querySelectorAll('.bild,ul').forEach(x=>x.addEventListener('click',g))});
+const sidor=[h,...scener,slut],bok=$('bok'),lugn=matchMedia('(prefers-reduced-motion:reduce)').matches,k=(x)=>Math.max(0,Math.min(1,x));
+const mat=()=>{if(!lugn){bok.classList.add('lager');sidor.forEach(x=>x.style.top=Math.min(0,innerHeight-x.offsetHeight)+'px')}ljus()};
+const ljus=()=>{const H=innerHeight,t=sidor.map(x=>x.getBoundingClientRect().top/H);let a=sidor[0];t.forEach((v,i)=>{if(v<=.55)a=sidor[i]});
+if(!lugn)sidor.forEach((x,i)=>{const p=i<t.length-1?k(1-t[i+1]):0,o=(1-k((p-.03)/.31))*(i?k((1-t[i]-.13)/.4):1),e=x.firstElementChild;e.style.opacity=o;e.style.transform=p?`translateY(${-p*7}vh) scale(${1-p*.07})`:'';x.style.pointerEvents=o<.35?'none':''});
+B.classList.toggle('dag',a!==h&&a!==slut&&!a.classList.contains('on'))};
+addEventListener('scroll',ljus,{passive:true});addEventListener('resize',mat);addEventListener('load',mat);mat();
+bok.addEventListener('focusin',e=>{const x=e.target.closest('.sida'),i=sidor.indexOf(x);if(lugn||i<0||!e.target.matches(':focus-visible')||+x.firstElementChild.style.opacity>.6)return;let y=0;for(let j=0;j<i;j++)y+=sidor[j].offsetHeight+innerHeight*.3;scrollTo(0,y)});
+scener.forEach(c=>{const b=c.querySelector('.b'),g=()=>{const on=c.classList.toggle('on');b.textContent=on?'Dagsljus':'Blixt';if(on){B.classList.add('pang');setTimeout(()=>B.classList.remove('pang'),250)}ljus()};b.addEventListener('click',g);c.querySelectorAll('.foto div,ul').forEach(x=>x.addEventListener('click',g))});
 }
 </script>
 </body>
