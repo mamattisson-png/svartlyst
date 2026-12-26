@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0a0b0c;--ink:#eef2f4;--soft:#a9b0b5;--mork:#555d63;--x:34%;--y:36%;--kant:max(5vw,20px)}
+:root{color-scheme:dark;--bg:#0a0b0c;--ink:#eef2f4;--soft:#a9b0b5;--mork:#555d63;--x:34%;--y:30vh;--kant:max(5vw,20px)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
@@ -26,15 +26,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <body>
 <style>
 #hero{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column}
-#stage{position:relative;flex:1;min-height:58vh;overflow:hidden;touch-action:pan-y;cursor:crosshair}
+#stage{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;cursor:crosshair}
 #stage::before{content:"";position:absolute;inset:0;background:radial-gradient(circle min(46vw,380px) at var(--x) var(--y),#23272a,transparent)}
-h1{position:absolute;inset:0;margin:0;font-weight:700;font-size:min(31vw,30vh,330px);line-height:.86;letter-spacing:-.045em}
+h1{position:absolute;inset:0 0 clamp(150px,20vh,230px);margin:0;font-weight:700;font-size:min(31vw,30vh,330px);line-height:.86;letter-spacing:-.045em}
 h1 span{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#141618}
 .lit{color:transparent!important;background:radial-gradient(circle,#fff 0 1.3px,#cfd8dd 1.8px) 0 0/5px 5px;-webkit-background-clip:text;background-clip:text}
 h1 .lit{-webkit-mask-image:radial-gradient(circle min(38vw,300px) at var(--x) var(--y),#000 25%,transparent);mask-image:radial-gradient(circle min(38vw,300px) at var(--x) var(--y),#000 25%,transparent)}
 h1 .all{-webkit-mask-image:none;mask-image:none;opacity:0;transition:opacity 1.8s ease-in}
 #hero.pang h1 .all{opacity:1;transition:opacity .08s}
-#intro{width:100%;max-width:1240px;margin:0 auto;padding:24px var(--kant) 40px}
+#intro{position:relative;z-index:1;margin:auto auto 0;padding:24px 20px 68px;text-align:center;pointer-events:none}#intro button{pointer-events:auto}
+@media(max-height:520px){h1{font-size:24vh;bottom:150px}#intro{padding-bottom:52px}#intro h2{font-size:24px;margin-bottom:10px}}
 #flash,.b{font-weight:700;min-height:50px;padding:0 22px;border-radius:99px;border:2px solid var(--ink)}
 </style>
 <style>
