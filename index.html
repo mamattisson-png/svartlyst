@@ -104,25 +104,35 @@ h1 .all{-webkit-mask-image:none;mask-image:none;opacity:0;transition:opacity 1.8
 .koncept,.spegel .koncept{left:auto;right:20px;top:20px;bottom:auto}
 }
 @media(min-width:761px) and (max-height:520px){.text{padding-left:calc(var(--kant) + 62px)}.text h2{margin-bottom:6px;font-size:16px}.namn{margin-bottom:12px}.namn button{font-size:11vh}.rader{font-size:16px}.fakta{margin-top:4px;font-size:14px;max-width:19em}.b{margin-top:14px;min-height:44px}}
+.b{display:inline-flex;align-items:center;gap:8px;padding:0 22px 0 17px}.b svg{width:18px;height:18px;fill:currentColor}
+.text h2 span{font-weight:400;margin-left:.6em;padding-left:.7em;border-left:1px solid #4a5258}
+.namn button{display:flex;align-items:center;gap:.3em;color:#858e94}
+.namn button::before{content:"";flex:none;width:.3em;height:.3em;min-width:13px;min-height:13px;border-radius:50%;border:2px solid #858e94;transition:background .2s,border-color .2s}
+.namn .nu::before{border-color:#eef2f4;background:#eef2f4}
+@media(hover:hover){.namn button:not(.nu):hover{color:var(--ink)}.namn button:not(.nu):hover::before{border-color:var(--ink)}.b:hover{background:var(--ink);color:var(--bg)}}
+.on .b{padding-left:22px}.on .b svg{display:none}
+html:not(.provat) .duk.fram:not(.on) .b{animation:puls 2.2s ease-out .9s infinite}
+html:not(.valt) .duk.fram .namn button:not(.nu)::before{animation:puls 2.2s ease-out 1.5s infinite}
+@keyframes puls{0%{box-shadow:0 0 0 0 #eef2f499}60%,100%{box-shadow:0 0 0 14px #eef2f400}}
 </style>
 <section class="film" id="band" aria-labelledby="h-band"><div class="duk">
-<div class="bilder"><div class="bild nu" style="--p:62%"><img src="band-dag.jpg" width="790" height="992" alt="Svart band runt överarmen, utanpå en grå hoodie, i dagsljus."><img class="natt" src="band-rander.jpg" width="790" height="992" alt="I blixt lyser fyra ränder som svänger runt armen."></div><div class="bild" style="--p:62%"><img src="band-dag.jpg" width="790" height="992" alt="Svart band runt överarmen, utanpå en grå hoodie, i dagsljus." loading="lazy"><img class="natt" src="band-laddar.jpg" width="1580" height="1984" alt="I blixt lyser en laddningsmätare där sju av tio staplar är fyllda." loading="lazy"></div><div class="bild" style="--p:62%"><img src="band-dag.jpg" width="790" height="992" alt="Svart band runt överarmen, utanpå en grå hoodie, i dagsljus." loading="lazy"><img class="natt" src="band-smiley.jpg" width="1580" height="1984" alt="I blixt lyser en sprejad smiley med X-ögon där färgen rinner." loading="lazy"></div></div>
-<div class="text"><div><h2 id="h-band">Bandet</h2>
+<div class="bilder"><div class="bild nu" style="--p:62%"><img src="band-dag.jpg" width="790" height="992" alt="Svart band runt överarmen, utanpå en grå hoodie, i dagsljus."><img class="natt" src="band-rander.jpg" width="790" height="992" alt="I blixt lyser fyra ränder som svänger runt armen."></div><div class="bild" style="--p:62%"><img src="band-dag.jpg" width="790" height="992" alt="Svart band runt överarmen, utanpå en grå hoodie, i dagsljus." loading="lazy"><img class="natt" src="band-laddar.jpg" width="1580" height="1984" alt="I blixt lyser en laddningsmätare där åtta staplar är fyllda." loading="lazy"></div><div class="bild" style="--p:62%"><img src="band-dag.jpg" width="790" height="992" alt="Svart band runt överarmen, utanpå en grå hoodie, i dagsljus." loading="lazy"><img class="natt" src="band-smiley.jpg" width="1580" height="1984" alt="I blixt lyser en sprejad smiley med X-ögon där färgen rinner." loading="lazy"></div></div>
+<div class="text"><div><h2 id="h-band">Bandet<span aria-hidden="true">Välj motiv</span></h2>
 <ul class="namn"><li><button type="button" class="nu">Ränder</button></li><li><button type="button">Laddar</button></li><li><button type="button">Smiley</button></li></ul>
 <div class="rader"><p class="nu">Raka vägen från 70-talet.</p><p>Börjar ladda när ljuset träffar.</p><p>Lite sliten. Syns ändå.</p></div>
-<p class="fakta">Helt svart på dagen. Sitter runt överarmen, utanpå tröjan eller jackan.</p><button class="b" type="button">Blixt</button></div></div>
+<p class="fakta">Helt svart på dagen. Sitter runt överarmen, utanpå tröjan eller jackan.</p><button class="b" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6.2z"/></svg><span>Blixt</span></button></div></div>
 <span class="koncept">Konceptbild</span>
 </div></section>
 <section class="film spegel" id="armband" aria-labelledby="h-armband"><div class="duk">
 <div class="bilder"><div class="bild nu" style="--p:42%"><img src="hemma-dag.jpg" width="790" height="992" alt="Svart armband med silverspänne utanpå en ljus kappärm i dagsljus." loading="lazy"><img class="natt" src="hemma-blixt.jpg" width="790" height="992" alt="I blixt lyser hela armbandet vitt." loading="lazy"></div></div>
 <div class="text"><div><h2 class="stor" id="h-armband">Armbandet</h2><div class="rader"><p class="nu">Svart på dagen. Helvitt i ljuset.</p></div>
-<p class="fakta">Rent, utan text, med silverspänne. Bärs utanpå ärmen.</p><button class="b" type="button">Blixt</button></div></div>
+<p class="fakta">Rent, utan text, med silverspänne. Bärs utanpå ärmen.</p><button class="b" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6.2z"/></svg><span>Blixt</span></button></div></div>
 <span class="koncept">Konceptbild</span>
 </div></section>
 <section class="film" id="hange" aria-labelledby="h-hange"><div class="duk">
 <div class="bilder"><div class="bild nu" style="--p:62%"><img src="hange-dag.jpg" width="790" height="992" alt="Svart igelkottsform som hänger från en jackficka i dagsljus." loading="lazy"><img class="natt" src="hange-blixt.jpg" width="790" height="992" alt="I blixt lyser igelkotten och texten Bromsa, jag är söt." loading="lazy"></div></div>
 <div class="text"><div><h2 class="stor" id="h-hange">Fickhänget</h2><div class="rader"><p class="nu">En figur som blinkar till i billjuset när du går.</p></div>
-<p class="fakta">Fästs med en magnetklämma över fickans kant. Finns i sex olika, och du vet inte vilken du får.</p><button class="b" type="button">Blixt</button></div></div>
+<p class="fakta">Fästs med en magnetklämma över fickans kant. Finns i sex olika, och du vet inte vilken du får.</p><button class="b" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6.2z"/></svg><span>Blixt</span></button></div></div>
 <span class="koncept">Konceptbild</span>
 </div></section>
 <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs><symbol id="kott" viewBox="-64 -54 128 106" overflow="visible"><path fill="var(--lit)" d="M-44 50L-44.6 48.1L-40.8 33.3L-55.8 30.2L-47.0 17.6L-60.0 9.4L-47.4 0.7L-56.8 -11.5L-42.0 -15.3L-46.5 -29.9L-31.2 -28.4L-30.4 -43.7L-16.7 -37.0L-10.6 -51.1L0.0 -40.0L10.6 -51.1L16.7 -37.0L30.4 -43.7L31.2 -28.4L46.5 -29.9L42.0 -15.3L56.8 -11.5L47.4 0.7L60.0 9.4L47.0 17.6L55.8 30.2L40.8 33.3L44.6 48.1L44 50Z"/><path fill="var(--hole)" d="M-34 50L-34.2 38.8L-30.6 27.0L-42.7 25.0L-35.3 15.2L-46.0 9.1L-35.6 2.5L-43.5 -6.9L-31.5 -9.5L-35.6 -21.1L-23.4 -19.3L-23.3 -31.7L-12.5 -25.8L-8.1 -37.3L0.0 -28.0L8.1 -37.3L12.5 -25.8L23.3 -31.7L23.4 -19.3L35.6 -21.1L31.5 -9.5L43.5 -6.9L35.6 2.5L46.0 9.1L35.3 15.2L42.7 25.0L30.6 27.0L34.2 38.8L34 50Z"/><g fill="var(--lit)"><circle cx="-22" cy="-14" r="8"/><circle cx="22" cy="-14" r="8"/><path d="M-30 50Q-36 -18 0 -18Q36 -18 30 50Z"/></g><g fill="var(--hole)"><circle cx="-14" cy="6" r="4"/><circle cx="14" cy="6" r="4"/><ellipse cy="12" rx="6" ry="5"/></g><g fill="none" stroke="var(--hole)" stroke-width="2.5" stroke-linecap="round"><path d="M-6 21Q0 26 6 21M-27 46Q-25 34-15 35Q-7 37-8 50M27 46Q25 34 15 35Q7 37 8 50"/></g></symbol></defs></svg>
@@ -173,8 +183,8 @@ $('flash').addEventListener('click',()=>{h.classList.add('pang');$('marke').clas
 let sist=0;
 const filmer=[...document.querySelectorAll('.film')].map(f=>({f,duk:f.firstElementChild,b:[...f.querySelectorAll('.bild')],n:[...f.querySelectorAll('.namn button')],t:[...f.querySelectorAll('.rader p')],B:f.querySelector('.bilder'),k:f.querySelector('.b'),i:0,on:false}));
 const satt=(o,i,on)=>{
-if(i!==o.i){o.i=i;[o.b,o.n,o.t].forEach(l=>l.forEach((x,j)=>x.classList.toggle('nu',j===i)))}
-if(on!==o.on){o.on=on;o.duk.classList.toggle('on',on);o.k.textContent=on?'Dagsljus':'Blixt';$('marke').classList.toggle('on',on);const nu=performance.now();if(on&&!lugn&&nu-sist>600){sist=nu;o.B.classList.remove('pang');void o.B.offsetWidth;o.B.classList.add('pang')}}
+o.n.forEach((x,j)=>x.setAttribute('aria-pressed',j===i));if(i!==o.i){o.i=i;[o.b,o.n,o.t].forEach(l=>l.forEach((x,j)=>x.classList.toggle('nu',j===i)))}
+if(on!==o.on){o.on=on;o.duk.classList.toggle('on',on);o.k.lastElementChild.textContent=on?'Dagsljus':'Blixt';$('marke').classList.toggle('on',on);const nu=performance.now();if(on&&!lugn&&nu-sist>600){sist=nu;o.B.classList.remove('pang');void o.B.offsetWidth;o.B.classList.add('pang')}}
 };
 let akt=null;
 const rulla=()=>{const H=innerHeight;
@@ -182,8 +192,8 @@ h.style.opacity=1-k(scrollY/H/.5);h.style.transform=lugn?'':`scale(${1-k(scrollY
 const D=$('djur').getBoundingClientRect().top/H,T=[...filmer.map(o=>o.f.getBoundingClientRect().top/H),D];
 filmer.forEach((o,i)=>{const fram=T[i]<.5&&T[i+1]>=(i===filmer.length-1?.9:.5);o.duk.classList.toggle('fram',fram);o.duk.classList.toggle('av',!fram);
 if(!lugn){const t=Math.max(-.6,Math.min(.6,T[i]));o.duk.style.setProperty('--ty',t*36+'px');o.B.style.transform=`translateY(${t*3}%) scale(1.03)`}});
-const M=filmer.find((o,i)=>T[i]<.5&&T[i+1]>=.5);akt=M;if(M&&!M.sedd&&!M.T)M.T=setTimeout(()=>{M.T=0;if(akt===M&&!M.sedd){M.sedd=true;satt(M,M.i,true)}},900);$('marke').classList.toggle('on',!!M&&M.on);$('marke').style.opacity=k((D-.12)/.3);$('ner').classList.toggle('bort',$('djur').getBoundingClientRect().top<H*.95);};
-filmer.forEach(o=>{[o.B,o.k].forEach(x=>x.addEventListener('click',()=>{o.sedd=true;satt(o,o.i,!o.on)}));o.n.forEach((b,i)=>b.addEventListener('click',()=>{o.sedd=true;satt(o,i,true)}))});
+const M=filmer.find((o,i)=>T[i]<.5&&T[i+1]>=.5);akt=M;$('marke').classList.toggle('on',!!M&&M.on);$('marke').style.opacity=k((D-.12)/.3);$('ner').classList.toggle('bort',$('djur').getBoundingClientRect().top<H*.95);};
+filmer.forEach(o=>{[o.B,o.k].forEach(x=>x.addEventListener('click',()=>{r.classList.add('provat');satt(o,o.i,!o.on)}));o.n.forEach((b,i)=>b.addEventListener('click',()=>{r.classList.add('valt');satt(o,i,true)}))});
 $('ner').addEventListener('click',()=>{const y=scrollY,m=filmer.map(o=>o.f.getBoundingClientRect().top+y);m.push($('djur').getBoundingClientRect().top+y);scrollTo({top:m.find(v=>v>y+40)??m.at(-1),behavior:lugn?'auto':'smooth'})});
 {filmer.forEach(o=>o.duk.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')&&akt!==o)o.f.scrollIntoView()}));
 const L=[...$('lista').children],K=$('dra'),U=$('ut'),P=$('pase');let gar=false;
