@@ -35,12 +35,19 @@ h1 .lit{-webkit-mask-image:radial-gradient(circle min(38vw,300px) at var(--x) va
 h1 .all{-webkit-mask-image:none;mask-image:none;opacity:0;transition:opacity 1.8s ease-in}
 #hero.pang h1 .all{opacity:1;transition:opacity .08s}
 #intro{width:100%;max-width:1240px;margin:0 auto;padding:24px var(--kant) 40px}
-#flash{font-weight:700;min-height:50px;padding:0 22px;border-radius:99px;border:2px solid var(--ink)}
+#flash,.b{font-weight:700;min-height:50px;padding:0 22px;border-radius:99px;border:2px solid var(--ink)}
 </style>
 <header id="hero">
 <div id="stage"><h1 aria-label="Svartlyst"><span aria-hidden="true"><b>Svart</b><b>lyst</b></span><span class="lit" aria-hidden="true"><b>Svart</b><b>lyst</b></span><span class="lit all" aria-hidden="true"><b>Svart</b><b>lyst</b></span></h1></div>
 <div id="intro"><h2>Reflexen du faktiskt har på dig.</h2><button id="flash" type="button">Ta kort med blixt</button></div>
 </header>
+<style>
+#ner{position:fixed;z-index:5;left:50%;bottom:6px;width:48px;height:48px;margin-left:-24px;display:grid;place-items:center;transition:opacity .4s,visibility .4s}
+#ner svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:ner 2s ease-in-out infinite}
+#ner.bort{opacity:0;visibility:hidden}
+@keyframes ner{0%,100%{transform:translateY(-3px);opacity:.55}50%{transform:translateY(4px);opacity:1}}
+</style>
+<button id="ner" type="button" aria-label="Scrolla vidare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
 <main>
 <style>
 .film{position:relative;height:calc(100vh + var(--n)*95vh + 45vh)}
@@ -67,6 +74,7 @@ h1 .all{-webkit-mask-image:none;mask-image:none;opacity:0;transition:opacity 1.8
 .rader p{grid-area:1/1;opacity:0;transition:opacity .4s}
 .rader .nu{opacity:1}
 .fakta{margin-top:14px;max-width:24em;color:var(--soft);font-size:16px}
+.text>div{position:relative}.b{margin-top:28px;transition:background .2s,color .2s}.on .b{background:var(--ink);color:var(--bg)}
 .koncept{position:absolute;right:var(--kant);bottom:22px;font-size:14px;color:#d5dade;text-shadow:0 1px 6px #000}
 .spegel .bilder{inset:0 38% 0 0;-webkit-mask-image:linear-gradient(270deg,transparent,#000 34%);mask-image:linear-gradient(270deg,transparent,#000 34%)}
 .spegel .text{align-items:flex-end}.spegel .text>div{width:min(38%,470px)}
@@ -76,7 +84,8 @@ h1 .all{-webkit-mask-image:none;mask-image:none;opacity:0;transition:opacity 1.8
 .bilder,.spegel .bilder{inset:0;-webkit-mask-image:none;mask-image:none}
 .bilder::after{background:linear-gradient(var(--bg),transparent 14%,transparent 44%,#0a0b0ce6 68%,var(--bg) 92%)}
 .bild img{object-position:var(--p) 0;height:84%}
-.text,.spegel .text{justify-content:flex-end;align-items:stretch;padding-bottom:26px}
+.text,.spegel .text{justify-content:flex-end;align-items:stretch;padding-bottom:56px}
+.b{position:absolute;right:0;top:-14px;margin:0;min-height:46px}.spegel .b{top:-58px;right:auto;left:0}
 .spegel .text>div{width:auto}
 .text h2{margin-bottom:8px;font-size:17px}
 .namn{margin-bottom:14px}.namn button{font-size:min(9.4vw,5.2vh);line-height:1.04}
@@ -90,13 +99,13 @@ h1 .all{-webkit-mask-image:none;mask-image:none;opacity:0;transition:opacity 1.8
 <div class="text"><div><h2 id="ha">Armbanden</h2>
 <ul class="namn"><li><button type="button" class="nu">Bromsa!</button></li><li><button type="button">Sedd 23:47</button></li><li><button type="button">1 % batteri</button></li><li><button type="button">Ej tillgänglig</button></li></ul>
 <div class="rader"><p class="nu">Igelkotten säger ifrån åt dig.</p><p>Läst av bilisten. Svarar inte.</p><p>Telefonen dör. Du syns ändå.</p><p>Men väldigt synlig.</p></div>
-<p class="fakta">Svart textil på dagen, dolt motiv i ljus. Insidan är tänkt i stark silverreflex.</p></div></div>
+<p class="fakta">Svart textil på dagen, dolt motiv i ljus. Insidan är tänkt i stark silverreflex.</p><button class="b" type="button">Blixt</button></div></div>
 <span class="koncept">Konceptbild</span>
 </div></section>
 <section class="film spegel" id="hange" style="--n:1.2" aria-labelledby="hh"><div class="duk">
 <div class="bilder"><div class="bild nu" style="--p:62%"><img src="hange-dag.jpg" width="790" height="992" alt="Svart igelkottsform som hänger från en jackficka i dagsljus." loading="lazy"><img class="natt" src="hange-blixt.jpg" width="790" height="992" alt="I blixt lyser igelkotten och texten Bromsa, jag är söt." loading="lazy"></div></div>
 <div class="text"><div><h2 class="stor" id="hh">Fickhänget</h2><div class="rader"><p class="nu">Vrider sig när du går och blinkar till i billjuset.</p></div>
-<p class="fakta">Fästs med en magnetklämma över fickans kant. Ingen väska, inga hål i jackan.</p></div></div>
+<p class="fakta">Fästs med en magnetklämma över fickans kant. Ingen väska, inga hål i jackan.</p><button class="b" type="button">Blixt</button></div></div>
 <span class="koncept">Konceptbild</span>
 </div></section>
 <style>
@@ -130,10 +139,10 @@ $('lista').innerHTML=`<li><svg viewBox="-82 -60 164 120" aria-hidden="true"><use
 s.addEventListener('pointermove',p=>{const b=s.getBoundingClientRect();r.style.setProperty('--x',p.clientX-b.left+'px');r.style.setProperty('--y',p.clientY-b.top+'px')});
 $('flash').addEventListener('click',()=>{h.classList.add('pang');setTimeout(()=>h.classList.remove('pang'),900)});
 let sist=0;
-const filmer=[...document.querySelectorAll('.film')].map(f=>({f,duk:f.firstElementChild,b:[...f.querySelectorAll('.bild')],n:[...f.querySelectorAll('.namn button')],t:[...f.querySelectorAll('.rader p')],B:f.querySelector('.bilder'),i:0,on:false}));
+const filmer=[...document.querySelectorAll('.film')].map(f=>({f,duk:f.firstElementChild,b:[...f.querySelectorAll('.bild')],n:[...f.querySelectorAll('.namn button')],t:[...f.querySelectorAll('.rader p')],B:f.querySelector('.bilder'),k:f.querySelector('.b'),i:0,on:false}));
 const satt=(o,i,on)=>{
 if(i!==o.i){o.i=i;[o.b,o.n,o.t].forEach(l=>l.forEach((x,j)=>x.classList.toggle('nu',j===i)))}
-if(on!==o.on){o.on=on;o.duk.classList.toggle('on',on);const nu=performance.now();if(on&&!lugn&&nu-sist>600){sist=nu;o.B.classList.remove('pang');void o.B.offsetWidth;o.B.classList.add('pang')}}
+if(on!==o.on){o.on=on;o.duk.classList.toggle('on',on);o.k.textContent=on?'Dagsljus':'Blixt';const nu=performance.now();if(on&&!lugn&&nu-sist>600){sist=nu;o.B.classList.remove('pang');void o.B.offsetWidth;o.B.classList.add('pang')}}
 };
 const steg=o=>o.f.getBoundingClientRect().height/innerHeight-1.45;
 const rulla=()=>{const H=innerHeight;
@@ -141,8 +150,9 @@ h.style.opacity=1-k(scrollY/H/.6);h.style.transform=lugn?'':`scale(${1-k(scrollY
 filmer.forEach(o=>{const q=o.f.getBoundingClientRect(),n=o.b.length,p=-q.top/H,S=steg(o)/n,v=Math.max(0,Math.min(n-.001,p/S)),i=Math.floor(v),key=i+(v-i>.3?'x':'');
 o.duk.style.opacity=Math.min(k((1-q.top/H-.12)/.55),k((q.bottom/H-1.12)/.28));o.duk.style.pointerEvents=+o.duk.style.opacity<.4?'none':'';
 if(key!==o.key){o.key=key;satt(o,i,v-i>.3)}});
-const d=$('lista').getBoundingClientRect();$('lista').classList.toggle('on',d.top<H*.62)};
-filmer.forEach(o=>{o.B.addEventListener('click',()=>satt(o,o.i,!o.on));o.n.forEach((b,i)=>b.addEventListener('click',()=>scrollTo({top:o.f.getBoundingClientRect().top+scrollY+(i+.55)*steg(o)/o.b.length*innerHeight,behavior:lugn?'auto':'smooth'})))});
+$('ner').classList.toggle('bort',$('djur').getBoundingClientRect().top<H*.95);const d=$('lista').getBoundingClientRect();$('lista').classList.toggle('on',d.top<H*.62)};
+filmer.forEach(o=>{[o.B,o.k].forEach(x=>x.addEventListener('click',()=>satt(o,o.i,!o.on)));o.n.forEach((b,i)=>b.addEventListener('click',()=>scrollTo({top:o.f.getBoundingClientRect().top+scrollY+(i+.55)*steg(o)/o.b.length*innerHeight,behavior:lugn?'auto':'smooth'})))});
+$('ner').addEventListener('click',()=>{const y=scrollY,m=filmer.flatMap(o=>o.b.map((_,i)=>o.f.getBoundingClientRect().top+y+(i+.55)*steg(o)/o.b.length*innerHeight));m.push($('djur').getBoundingClientRect().top+y);scrollTo({top:m.find(v=>v>y+40)??m.at(-1),behavior:lugn?'auto':'smooth'})});
 addEventListener('scroll',rulla,{passive:true});addEventListener('resize',rulla);rulla();
 }
 </script>
