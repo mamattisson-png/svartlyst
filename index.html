@@ -57,7 +57,7 @@ h1 .all{-webkit-mask-image:none;mask-image:none;opacity:0;transition:opacity 1.8
 <button id="ner" type="button" aria-label="Scrolla vidare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
 <main>
 <style>
-.film{position:relative;height:calc(100vh + var(--n)*95vh + 45vh)}
+.film{position:relative;height:155vh}
 .film+.film{margin-top:-45vh}
 .duk{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .bilder{position:absolute;inset:0 0 0 38%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%);cursor:pointer}
@@ -65,6 +65,7 @@ h1 .all{-webkit-mask-image:none;mask-image:none;opacity:0;transition:opacity 1.8
 .bild{position:absolute;inset:0;opacity:0;transform:scale(1.07);transition:opacity .7s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
 .bild.nu{opacity:1;transform:none}
 .bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p) 42%}
+.duk>:not(.bilder){opacity:var(--t,1)}
 .natt{opacity:0;transition:opacity .45s}
 .on .nu .natt{opacity:1;transition:opacity .05s}
 .pang::before{content:"";position:absolute;inset:0;z-index:2;background:#fff;pointer-events:none;animation:pang .5s ease-out forwards}
@@ -101,7 +102,7 @@ h1 .all{-webkit-mask-image:none;mask-image:none;opacity:0;transition:opacity 1.8
 .koncept,.spegel .koncept{left:auto;right:20px;top:20px;bottom:auto}
 }
 </style>
-<section class="film" id="band" style="--n:2" aria-labelledby="h-band"><div class="duk">
+<section class="film" id="band" aria-labelledby="h-band"><div class="duk">
 <div class="bilder"><div class="bild nu" style="--p:62%"><img src="band-dag.jpg" width="790" height="992" alt="Svart band runt överarmen, utanpå en grå hoodie, i dagsljus."><img class="natt" src="band-rander.jpg" width="790" height="992" alt="I blixt lyser fyra ränder som svänger runt armen."></div><div class="bild" style="--p:62%"><img src="band-dag.jpg" width="790" height="992" alt="Svart band runt överarmen, utanpå en grå hoodie, i dagsljus." loading="lazy"><img class="natt" src="band-batteri1.jpg" width="790" height="992" alt="I blixt lyser ett batteri med en laddningsblixt." loading="lazy"></div></div>
 <div class="text"><div><h2 id="h-band">Bandet</h2>
 <ul class="namn"><li><button type="button" class="nu">Ränder</button></li><li><button type="button">Laddar</button></li></ul>
@@ -109,13 +110,13 @@ h1 .all{-webkit-mask-image:none;mask-image:none;opacity:0;transition:opacity 1.8
 <p class="fakta">Helt svart på dagen. Sitter runt överarmen, utanpå tröjan eller jackan.</p><button class="b" type="button">Blixt</button></div></div>
 <span class="koncept">Konceptbild</span>
 </div></section>
-<section class="film spegel" id="armband" style="--n:1.2" aria-labelledby="h-armband"><div class="duk">
+<section class="film spegel" id="armband" aria-labelledby="h-armband"><div class="duk">
 <div class="bilder"><div class="bild nu" style="--p:42%"><img src="hemma-dag.jpg" width="790" height="992" alt="Svart armband med silverspänne utanpå en ljus kappärm i dagsljus." loading="lazy"><img class="natt" src="hemma-blixt.jpg" width="790" height="992" alt="I blixt lyser hela armbandet vitt." loading="lazy"></div></div>
 <div class="text"><div><h2 class="stor" id="h-armband">Armbandet</h2><div class="rader"><p class="nu">Svart på dagen. Helvitt i ljuset.</p></div>
 <p class="fakta">Rent, utan text, med silverspänne. Bärs utanpå ärmen.</p><button class="b" type="button">Blixt</button></div></div>
 <span class="koncept">Konceptbild</span>
 </div></section>
-<section class="film" id="hange" style="--n:1.2" aria-labelledby="h-hange"><div class="duk">
+<section class="film" id="hange" aria-labelledby="h-hange"><div class="duk">
 <div class="bilder"><div class="bild nu" style="--p:62%"><img src="hange-dag.jpg" width="790" height="992" alt="Svart igelkottsform som hänger från en jackficka i dagsljus." loading="lazy"><img class="natt" src="hange-blixt.jpg" width="790" height="992" alt="I blixt lyser igelkotten och texten Bromsa, jag är söt." loading="lazy"></div></div>
 <div class="text"><div><h2 class="stor" id="h-hange">Fickhänget</h2><div class="rader"><p class="nu">En figur som blinkar till i billjuset när du går.</p></div>
 <p class="fakta">Fästs med en magnetklämma över fickans kant. Finns i sex olika, och du vet inte vilken du får.</p><button class="b" type="button">Blixt</button></div></div>
@@ -172,15 +173,14 @@ const satt=(o,i,on)=>{
 if(i!==o.i){o.i=i;[o.b,o.n,o.t].forEach(l=>l.forEach((x,j)=>x.classList.toggle('nu',j===i)))}
 if(on!==o.on){o.on=on;o.duk.classList.toggle('on',on);o.k.textContent=on?'Dagsljus':'Blixt';$('marke').classList.toggle('on',on);const nu=performance.now();if(on&&!lugn&&nu-sist>600){sist=nu;o.B.classList.remove('pang');void o.B.offsetWidth;o.B.classList.add('pang')}}
 };
-const steg=o=>o.f.getBoundingClientRect().height/innerHeight-1.45;
+let akt=null;
 const rulla=()=>{const H=innerHeight;
 h.style.opacity=1-k(scrollY/H/.6);h.style.transform=lugn?'':`scale(${1-k(scrollY/H)*.06})`;h.style.pointerEvents=scrollY>H*.5?'none':'';
-filmer.forEach(o=>{const q=o.f.getBoundingClientRect(),n=o.b.length,p=-q.top/H,S=steg(o)/n,v=Math.max(0,Math.min(n-.001,p/S)),i=Math.floor(v),key=i+(v-i>.3?'x':'');
-o.duk.style.opacity=Math.min(k((1-q.top/H-.12)/.55),k((q.bottom/H-1.12)/.28));o.duk.style.pointerEvents=+o.duk.style.opacity<.4?'none':'';
-if(key!==o.key){o.key=key;satt(o,i,v-i>.3)}});
-const M=filmer.find(o=>{const q=o.f.getBoundingClientRect();return q.top<H*.5&&q.bottom>H*1.2});$('marke').classList.toggle('on',!!M&&M.on);$('marke').style.opacity=k(($('djur').getBoundingClientRect().top/H-.12)/.3);$('ner').classList.toggle('bort',$('djur').getBoundingClientRect().top<H*.95);};
-filmer.forEach(o=>{[o.B,o.k].forEach(x=>x.addEventListener('click',()=>satt(o,o.i,!o.on)));o.n.forEach((b,i)=>b.addEventListener('click',()=>scrollTo({top:o.f.getBoundingClientRect().top+scrollY+(i+.55)*steg(o)/o.b.length*innerHeight,behavior:lugn?'auto':'smooth'})))});
-$('ner').addEventListener('click',()=>{const y=scrollY,m=filmer.flatMap(o=>o.b.map((_,i)=>o.f.getBoundingClientRect().top+y+(i+.55)*steg(o)/o.b.length*innerHeight));m.push($('djur').getBoundingClientRect().top+y);scrollTo({top:m.find(v=>v>y+40)??m.at(-1),behavior:lugn?'auto':'smooth'})});
+filmer.forEach(o=>{const q=o.f.getBoundingClientRect();
+o.duk.style.opacity=Math.min(k((1-q.top/H-.12)/.55),k((q.bottom/H-.82)/.42));o.duk.style.setProperty('--t',k((q.bottom/H-1.2)/.2));o.duk.style.pointerEvents=+o.duk.style.opacity<.4?'none':'';});
+const M=filmer.find(o=>{const q=o.f.getBoundingClientRect();return q.top<H*.5&&q.bottom>H*1.2});akt=M;if(M&&!M.sedd&&!M.T)M.T=setTimeout(()=>{M.T=0;if(akt===M&&!M.sedd){M.sedd=true;satt(M,M.i,true)}},900);$('marke').classList.toggle('on',!!M&&M.on);$('marke').style.opacity=k(($('djur').getBoundingClientRect().top/H-.12)/.3);$('ner').classList.toggle('bort',$('djur').getBoundingClientRect().top<H*.95);};
+filmer.forEach(o=>{[o.B,o.k].forEach(x=>x.addEventListener('click',()=>{o.sedd=true;satt(o,o.i,!o.on)}));o.n.forEach((b,i)=>b.addEventListener('click',()=>{o.sedd=true;satt(o,i,true)}))});
+$('ner').addEventListener('click',()=>{const y=scrollY,m=filmer.map(o=>o.f.getBoundingClientRect().top+y+innerHeight*.04);m.push($('djur').getBoundingClientRect().top+y);scrollTo({top:m.find(v=>v>y+40)??m.at(-1),behavior:lugn?'auto':'smooth'})});
 {const L=[...$('lista').children],K=$('dra'),U=$('ut'),P=$('pase');let gar=false;
 K.addEventListener('click',()=>{if(gar)return;gar=true;U.textContent='';L.forEach(x=>x.classList.remove('on','vald','gul'));U.className='';
 const z=crypto.getRandomValues(new Uint32Array(1))[0]%120,v=z<5?5:(z-5)/23|0,N=lugn?0:18;let i=0,f=-1;P.classList.toggle('skaka',!lugn);if(innerWidth<=760)$('lista').scrollIntoView({block:'center',behavior:lugn?'auto':'smooth'});
