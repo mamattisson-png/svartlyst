@@ -142,7 +142,7 @@ const ljus=on=>{m.dataset.l=on?'pa':'av';q('.blixt').setAttribute('aria-pressed'
 const fig=()=>{const v=m.dataset.m,b=q('.vand').getAttribute('aria-pressed')==='true';q('.foto .d').src=`figur-${v}-dag.jpg`;q('.foto .n').src=`figur-${v}-${b?'bak':'ljus'}.jpg`;q('.hel.d').src=`figur-${v}-hel-dag.jpg`;q('.hel.n').src=`figur-${v}-hel-ljus.jpg`};
 if(q('.vand'))q('.vand').addEventListener('click',()=>{const b=q('.vand');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');fig();if(m.dataset.l==='av')ljus(true)});
 m.motiv=v=>{m.dataset.m=v;q('.in').textContent=TEXT[v]||FIG[v];if(FIG[v])fig();val.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};
-val.forEach(b=>b.addEventListener('click',()=>{m.motiv(b.dataset.v);ljus(true)}));
+val.forEach(b=>b.addEventListener('click',()=>{m.motiv(b.dataset.v)}));
 for(const k of['.foto','.blixt'])q(k).addEventListener('click',()=>ljus(m.dataset.l==='av'));
 q('.anmal').addEventListener('click',e=>{const f=q('form');f.hidden=!f.hidden;e.currentTarget.setAttribute('aria-expanded',!f.hidden);if(!f.hidden)q('[name=mejl]').focus()});
 /* Sparar bara på svartlyst.se. I utkastet skickas ingenting. */
