@@ -217,7 +217,7 @@ o.n.forEach((x,j)=>x.setAttribute('aria-pressed',j===i));if(i!==o.i){o.i=i;[o.b,
 if(on!==o.on){o.on=on;o.duk.classList.toggle('on',on);o.k.lastElementChild.textContent=on?'Släck':'Blixt';$('marke').classList.toggle('on',on);const nu=performance.now();if(on&&!lugn&&nu-sist>600){sist=nu;o.B.classList.remove('pang');void o.B.offsetWidth;o.B.classList.add('pang')}}
 };
 let akt=null;
-const SID=['topp','band','armband','hange','slut'].map($),mjuk=x=>x*x*(3-2*x),toppar=()=>SID.map((e,i)=>i?e.getBoundingClientRect().top+scrollY:0);
+const SID=['topp','band','armband','hange','slut'].map($),mjuk=x=>x*x*(3-2*x),toppar=()=>{const m=r.scrollHeight-innerHeight;return SID.map((e,i)=>i?Math.min(e.getBoundingClientRect().top+scrollY,m):0)};
 const s0=s;let dit=null,pos=0,mal=0,gar=0,forra=0,kor=0;
 const lage=()=>{const t=toppar(),y=scrollY;let i=t.length-1;while(i&&t[i]>y+1)i--;const n=t[i+1];return n?i+k((y-t[i])/(n-t[i])):i};
 const rita=()=>{const p=pos;
@@ -225,7 +225,7 @@ h.style.opacity=mjuk(1-k(p/.5));s0.style.transform=lugn?'':`scale(${1+Math.min(p
 filmer.forEach((o,j)=>{const t=j+1-p,u=Math.abs(t),d=o.duk;d.style.opacity=mjuk(1-k(u/.5));d.classList.toggle('fram',u<.5);d.classList.toggle('av',u>=.4);
 d.style.setProperty('--to',mjuk(1-k((u-.04)/.32)));if(!lugn){d.style.setProperty('--ty',t*150+'px');o.B.style.transform=`translateY(${t*5}%) scale(${1.02+u*.16})`}});
 [4].forEach(j=>{SID[j].style.opacity=mjuk(1-k((Math.abs(j-p)-.03)/.47))});
-$('slut').classList.toggle('tand',p>3.93);
+$('slut').classList.toggle('tand',p>3.7);
 const n=Math.round(p),M=filmer[n-1];akt=M;$('marke').classList.toggle('on',!!M&&M.on);$('ner').classList.toggle('bort',p>3.5);
 [...$('sidor').children].forEach((x,i)=>{const v=i===(dit??n);x.classList.toggle('nu',v);v?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current')})};
 const tick=n=>{const dt=Math.min(50,n-forra);forra=n;mal=lage();const d=mal-pos;pos=lugn||Math.abs(d)<.0008?mal:pos+d*(1-Math.exp(-dt/190));rita();if(pos!==mal||gar)requestAnimationFrame(tick);else kor=0};
